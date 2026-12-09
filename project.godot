@@ -14,6 +14,10 @@ config/name="weather-man"
 config/features=PackedStringArray("4.5", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Utils="*res://scripts/game_manager.gd"
+
 [display]
 
 window/stretch/mode="canvas_items"
@@ -21,6 +25,7 @@ window/stretch/mode="canvas_items"
 [global_group]
 
 card=""
+card_manager=""
 
 [input]
 

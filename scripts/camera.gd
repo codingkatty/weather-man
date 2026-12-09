@@ -5,6 +5,9 @@ var shakeFade: float = 10.0
 var shake_strength: float = 0.0
 var rng = RandomNumberGenerator.new()
 
+func _ready() -> void:
+	Utils.shake.connect(apply_shake)
+
 func apply_shake():
 	shake_strength = randomStrength
 

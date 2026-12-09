@@ -1,14 +1,10 @@
-[gd_scene load_steps=26 format=3 uid="uid://d3j4hbpwyo6yq"]
+[gd_scene load_steps=23 format=3 uid="uid://d3j4hbpwyo6yq"]
 
 [ext_resource type="Texture2D" uid="uid://5dcoo5vphh4s" path="res://images/mind-1.png" id="1_r4m1v"]
 [ext_resource type="Texture2D" uid="uid://dp4e3rjq5pkm2" path="res://images/border-1.png" id="1_sow6e"]
 [ext_resource type="Texture2D" uid="uid://cvshsbn8riqdm" path="res://images/border-2.png" id="2_r4m1v"]
 [ext_resource type="Texture2D" uid="uid://5pm6y188p020" path="res://images/border-3.png" id="3_hsa1g"]
-[ext_resource type="PackedScene" uid="uid://d3klv826xir4i" path="res://scenes/card.tscn" id="5_y70u0"]
-[ext_resource type="Texture2D" uid="uid://bq4da31hakhtb" path="res://images/cards/lit/anger.png" id="6_cra1s"]
-[ext_resource type="Texture2D" uid="uid://dhjjw5sbv1wlb" path="res://images/cards/lit/cry.png" id="7_iggym"]
 [ext_resource type="Script" uid="uid://3bgc0pahwwcc" path="res://scripts/place.gd" id="7_y70u0"]
-[ext_resource type="Texture2D" uid="uid://vvckxm6guu77" path="res://images/cards/lit/laugh.png" id="8_pqcp2"]
 [ext_resource type="Script" uid="uid://mlsgefjybj76" path="res://scripts/camera.gd" id="8_ufafg"]
 [ext_resource type="Script" uid="uid://x78ta3kdseio" path="res://scripts/discard.gd" id="10_qpqbx"]
 [ext_resource type="Texture2D" uid="uid://duxctbdfp77sw" path="res://images/test.png" id="11_ccpga"]
@@ -22,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://b5ypk0ruxy7of" path="res://images/deck.png" id="19_384hk"]
 [ext_resource type="Texture2D" uid="uid://dv1crh6nn7hc3" path="res://images/discard.png" id="20_kh24y"]
 [ext_resource type="AudioStream" uid="uid://d0jeierc8cykq" path="res://sound/boss_theme.mp3" id="21_kh24y"]
+[ext_resource type="Script" uid="uid://dofcu3qi1nd41" path="res://scripts/card_manager.gd" id="21_qpqbx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cx33s"]
 animations = [{
@@ -59,28 +56,6 @@ position = Vector2(391.18182, 278.93753)
 scale = Vector2(0.22448865, 0.22448865)
 sprite_frames = SubResource("SpriteFrames_cx33s")
 autoplay = "default"
-
-[node name="card4" parent="." instance=ExtResource("5_y70u0")]
-z_index = 13
-position = Vector2(664, 575)
-card_front_image = ExtResource("8_pqcp2")
-
-[node name="card3" parent="." instance=ExtResource("5_y70u0")]
-z_index = 12
-position = Vector2(490.00003, 550)
-rotation = 0.11277193
-card_front_image = ExtResource("7_iggym")
-
-[node name="card2" parent="." instance=ExtResource("5_y70u0")]
-z_index = 11
-position = Vector2(308, 544)
-rotation = -0.009248424
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="card1" parent="." instance=ExtResource("5_y70u0")]
-z_index = 10
-position = Vector2(157, 562)
-card_front_image = ExtResource("6_cra1s")
 
 [node name="place" type="Area2D" parent="."]
 script = ExtResource("7_y70u0")
@@ -173,5 +148,11 @@ pitch_scale = 0.74
 autoplay = true
 mix_target = 1
 
+[node name="card_manager" type="Node2D" parent="." groups=["card_manager"]]
+unique_name_in_owner = true
+script = ExtResource("21_qpqbx")
+
 [connection signal="area_entered" from="place" to="place" method="_on_area_entered"]
 [connection signal="area_exited" from="place" to="place" method="_on_area_exited"]
+[connection signal="area_entered" from="discard" to="discard" method="_on_area_entered"]
+[connection signal="area_exited" from="discard" to="discard" method="_on_area_exited"]
