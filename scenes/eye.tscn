@@ -1,0 +1,111 @@
+[gd_scene load_steps=16 format=3 uid="uid://pm5l37eqwx6g"]
+
+[ext_resource type="Texture2D" uid="uid://ceffq4bdapo8x" path="res://images/eye-1.png" id="1_waywy"]
+[ext_resource type="Texture2D" uid="uid://dmbrdi2phoej6" path="res://images/eye-2.png" id="2_n4w2j"]
+[ext_resource type="Texture2D" uid="uid://bbun0qyqdlc5g" path="res://images/eye-3.png" id="3_ngcto"]
+[ext_resource type="Texture2D" uid="uid://cdy8fqgi7wiqs" path="res://images/eye-4.png" id="4_ck3r8"]
+[ext_resource type="Texture2D" uid="uid://bax4ax3igb11n" path="res://images/eye-5.png" id="5_wgk0n"]
+[ext_resource type="Texture2D" uid="uid://ehawlnhbxxad" path="res://images/eye-6.png" id="6_mtyis"]
+[ext_resource type="Texture2D" uid="uid://c00yswl6656io" path="res://images/eye-7.png" id="7_p8xwh"]
+[ext_resource type="Texture2D" uid="uid://coqcdejrnva14" path="res://images/eye-8.png" id="8_8rhcd"]
+[ext_resource type="Texture2D" uid="uid://dd8fjhfmpp32e" path="res://images/eye-9.png" id="9_x50bq"]
+[ext_resource type="Texture2D" uid="uid://dpxw3fl8yd8rx" path="res://images/eye-10.png" id="10_3g62h"]
+[ext_resource type="Texture2D" uid="uid://chthv41yd1d7q" path="res://images/eye-11.png" id="11_wgvkb"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_qtsov"]
+frames = 11
+one_shot = true
+speed_scale = 7.0
+frame_0/texture = ExtResource("1_waywy")
+frame_0/duration = 6.0
+frame_1/texture = ExtResource("2_n4w2j")
+frame_1/duration = 2.0
+frame_2/texture = ExtResource("3_ngcto")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("4_ck3r8")
+frame_3/duration = 3.0
+frame_4/texture = ExtResource("5_wgk0n")
+frame_4/duration = 1.0
+frame_5/texture = ExtResource("6_mtyis")
+frame_5/duration = 4.0
+frame_6/texture = ExtResource("7_p8xwh")
+frame_6/duration = 1.0
+frame_7/texture = ExtResource("8_8rhcd")
+frame_7/duration = 1.0
+frame_8/texture = ExtResource("9_x50bq")
+frame_8/duration = 2.0
+frame_9/texture = ExtResource("10_3g62h")
+frame_9/duration = 1.0
+frame_10/texture = ExtResource("11_wgvkb")
+frame_10/duration = 5.0
+
+[sub_resource type="Animation" id="Animation_n4w2j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_waywy"]
+resource_name = "out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.28235295), Color(0, 0, 0, 0.58431375), Color(0, 0, 0, 0.85882354), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n4w2j"]
+_data = {
+&"RESET": SubResource("Animation_n4w2j"),
+&"out": SubResource("Animation_waywy")
+}
+
+[node name="Transition" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Eye" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 20.666668
+anchor_bottom = 11.625
+offset_left = 148.0
+offset_top = 80.0
+offset_right = 147.99994
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AnimatedTexture_qtsov")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Transition" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -61.0
+offset_top = -57.0
+offset_right = 1259.0
+offset_bottom = 712.0
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Transition"]
+libraries = {
+&"": SubResource("AnimationLibrary_n4w2j")
+}

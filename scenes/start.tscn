@@ -1,0 +1,124 @@
+[gd_scene load_steps=14 format=3 uid="uid://cklgx4n4p8jkk"]
+
+[ext_resource type="Texture2D" uid="uid://bxdwrgydh82cm" path="res://images/ceiling-1.png" id="1_kdmts"]
+[ext_resource type="Texture2D" uid="uid://brhm4uqddy2ar" path="res://images/ceiling-2.png" id="2_0auqf"]
+[ext_resource type="Texture2D" uid="uid://waw2uelq4kut" path="res://images/ceiling-3.png" id="3_y16t7"]
+[ext_resource type="Texture2D" uid="uid://b8e22lhla7gm1" path="res://images/ceiling-4.png" id="4_4ge6i"]
+[ext_resource type="Texture2D" uid="uid://5dcoo5vphh4s" path="res://images/mind-1.png" id="5_0auqf"]
+[ext_resource type="Texture2D" uid="uid://dp4e3rjq5pkm2" path="res://images/border-1.png" id="5_8itgj"]
+[ext_resource type="Texture2D" uid="uid://cvshsbn8riqdm" path="res://images/border-2.png" id="6_tn317"]
+[ext_resource type="Texture2D" uid="uid://5pm6y188p020" path="res://images/border-3.png" id="7_m8nf6"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_ewcy1"]
+frames = 4
+speed_scale = 1.5
+frame_0/texture = ExtResource("1_kdmts")
+frame_1/texture = ExtResource("2_0auqf")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("3_y16t7")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("4_4ge6i")
+frame_3/duration = 1.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pgjjs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_8itgj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tn317")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_m8nf6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_kdmts"]
+size = Vector2(300, 74)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0auqf"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_y16t7"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AnimatedTexture_ewcy1")
+expand_mode = 2
+stretch_mode = 6
+
+[node name="border" type="AnimatedSprite2D" parent="."]
+position = Vector2(385.00003, 267)
+scale = Vector2(0.22775544, 0.22775546)
+sprite_frames = SubResource("SpriteFrames_pgjjs")
+autoplay = "default"
+
+[node name="rough" type="Sprite2D" parent="."]
+modulate = Color(1, 0.49803922, 1, 0.05882353)
+position = Vector2(546.09094, 399.0625)
+scale = Vector2(0.3899432, 0.38994324)
+texture = ExtResource("5_0auqf")
+
+[node name="title" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 28.0
+offset_right = 1079.0
+offset_bottom = 364.0
+theme_override_font_sizes/normal_font_size = 100
+text = "weather 
+man"
+
+[node name="enter" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 327.0
+offset_right = 378.0
+offset_bottom = 406.0
+texture_normal = SubResource("PlaceholderTexture2D_kdmts")
+texture_pressed = SubResource("PlaceholderTexture2D_0auqf")
+texture_hover = SubResource("PlaceholderTexture2D_y16t7")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 26.0
+offset_bottom = 679.0
+color = Color(0.09411765, 0.08235294, 0.09803922, 1)
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect"]
+layout_mode = 0
+offset_right = 1182.0
+offset_bottom = 20.0
+color = Color(0.09411765, 0.08235294, 0.09803922, 1)
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/ColorRect"]
+layout_mode = 0
+offset_left = 747.0
+offset_top = -7.0
+offset_right = 1179.0
+offset_bottom = 678.0
+color = Color(0.09411765, 0.08235294, 0.09803922, 1)
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/ColorRect/ColorRect"]
+layout_mode = 0
+offset_left = -743.0
+offset_top = 523.0
+offset_right = 345.0
+offset_bottom = 690.0
+color = Color(0.09411765, 0.08235294, 0.09803922, 1)
