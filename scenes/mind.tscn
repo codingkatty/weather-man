@@ -1,9 +1,11 @@
-[gd_scene load_steps=48 format=3 uid="uid://d3j4hbpwyo6yq"]
+[gd_scene load_steps=53 format=3 uid="uid://d3j4hbpwyo6yq"]
 
-[ext_resource type="Texture2D" uid="uid://5dcoo5vphh4s" path="res://images/mind-1.png" id="1_r4m1v"]
+[ext_resource type="Texture2D" uid="uid://djqup2fnxwot1" path="res://images/day-1/day/fat_chud_bg.png" id="1_384hk"]
 [ext_resource type="Texture2D" uid="uid://dp4e3rjq5pkm2" path="res://images/border-1.png" id="1_sow6e"]
+[ext_resource type="Texture2D" uid="uid://yjeqc63mk302" path="res://images/day-1/day/fat_chud.png" id="2_kh24y"]
 [ext_resource type="Texture2D" uid="uid://cvshsbn8riqdm" path="res://images/border-2.png" id="2_r4m1v"]
 [ext_resource type="Texture2D" uid="uid://5pm6y188p020" path="res://images/border-3.png" id="3_hsa1g"]
+[ext_resource type="Texture2D" uid="uid://ca4ijb6juxsni" path="res://images/day-1/day/fat_chud_text.png" id="3_qpqbx"]
 [ext_resource type="Script" uid="uid://3bgc0pahwwcc" path="res://scripts/place.gd" id="7_y70u0"]
 [ext_resource type="Script" uid="uid://mlsgefjybj76" path="res://scripts/camera.gd" id="8_ufafg"]
 [ext_resource type="Script" uid="uid://x78ta3kdseio" path="res://scripts/discard.gd" id="10_qpqbx"]
@@ -20,6 +22,63 @@
 [ext_resource type="Texture2D" uid="uid://dv1crh6nn7hc3" path="res://images/discard.png" id="20_kh24y"]
 [ext_resource type="AudioStream" uid="uid://d0jeierc8cykq" path="res://sound/boss_theme.mp3" id="21_kh24y"]
 [ext_resource type="Script" uid="uid://dofcu3qi1nd41" path="res://scripts/card_manager.gd" id="21_qpqbx"]
+
+[sub_resource type="Animation" id="Animation_qpqbx"]
+resource_name = "hurt"
+length = 0.3245
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0),
+"points": PackedFloat32Array(391.182, -0.25, 0, 0.25, 0, 442.482, -0.02, 0, 0, 0, 391.182, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.12, 0.26)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0),
+"points": PackedFloat32Array(278.938, -0.25, 0, 0.25, 0, 278.938, -0.02, 0, 0, 0, 278.938, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.12, 0.26)
+}
+
+[sub_resource type="Animation" id="Animation_ipw2o"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(391.182, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(278.938, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f4xwl"]
+_data = {
+&"RESET": SubResource("Animation_ipw2o"),
+&"hurt": SubResource("Animation_qpqbx")
+}
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cx33s"]
 animations = [{
@@ -204,7 +263,22 @@ metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 unique_name_in_owner = true
 position = Vector2(391.18182, 278.93753)
 scale = Vector2(0.22448865, 0.22448865)
-texture = ExtResource("1_r4m1v")
+texture = ExtResource("1_384hk")
+
+[node name="character" type="Sprite2D" parent="."]
+position = Vector2(391.182, 278.938)
+scale = Vector2(0.224, 0.224)
+texture = ExtResource("2_kh24y")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="character"]
+libraries = {
+&"": SubResource("AnimationLibrary_f4xwl")
+}
+
+[node name="text_box" type="Sprite2D" parent="."]
+position = Vector2(391.182, 278.938)
+scale = Vector2(0.224, 0.224)
+texture = ExtResource("3_qpqbx")
 
 [node name="border" type="AnimatedSprite2D" parent="."]
 position = Vector2(391.18182, 278.93753)
