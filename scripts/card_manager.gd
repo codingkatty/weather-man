@@ -4,6 +4,8 @@ var scene = preload("res://scenes/card.tscn")
 var current_cards = 0
 var sub_card
 
+@export var cards: Array[CardData] = []
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Utils.replace.connect(place_card)

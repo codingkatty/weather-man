@@ -7,8 +7,10 @@ var in_zone = false
 var is_discard = false
 var ori_pos
 var ori_rot
+var ori_z
 var rng = RandomNumberGenerator.new()
 var is_moving = true
+var ori_mod = Color8(242, 238, 240)
 
 @export var card_front_image: Texture2D
 @export var in_deck: bool = true
@@ -17,16 +19,19 @@ var is_moving = true
 func set_pos():
 	if placement == 1:
 		ori_pos = Vector2(157, 562)
-		z_index = 10
+		ori_z = 10
 	elif placement == 2:
 		ori_pos = Vector2(308, 544)
-		z_index = 11
+		ori_z = 11
 	elif placement == 3:
 		ori_pos = Vector2(490, 550)
-		z_index = 12
+		ori_z = 12
 	elif placement == 4:
 		ori_pos = Vector2(664, 575)
-		z_index = 13
+		ori_z = 13
+
+	z_index = ori_z
+	modulate = ori_mod
 
 func _ready() -> void:
 	ori_rot = deg_to_rad(rng.randf_range(-3.0, 3.0))
@@ -54,21 +59,27 @@ func _process(delta: float) -> void:
 				is_moving = false
 
 func _on_mouse_entered() -> void:
-	if not draging and not placed and not in_deck and not is_moving:
+	if not draging and not placed and not in_deck and not is_moving and not Utils.no_hover:
+		modulate = Color8(255, 255, 255)
 		hover = true
 		position.y -= 30
 
 func _on_mouse_exited() -> void:
-	if not draging and not placed and not in_deck and not is_moving:
+	if not draging and not placed and not in_deck and not is_moving and not Utils.no_hover:
+		modulate = ori_mod
 		hover = false
 		position.y += 30
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("mouse_click") and not placed and not in_deck and not is_moving:
+		z_index = 100
+		Utils.no_hover = true
 		draging = true
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_released("mouse_click") and not placed and not in_deck:
+		z_index = ori_z
+		Utils.no_hover = false
 		draging = false
 		hover = false
 
