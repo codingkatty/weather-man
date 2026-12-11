@@ -5,9 +5,12 @@ var hover = false
 var placed = false
 var in_zone = false
 var is_discard = false
+var lit = false
 var ori_pos
 var ori_rot
 var ori_z
+var id
+var str_name
 var rng = RandomNumberGenerator.new()
 var is_moving = true
 var ori_mod = Color8(242, 238, 240)
@@ -15,6 +18,12 @@ var ori_mod = Color8(242, 238, 240)
 @export var card_front_image: Texture2D
 @export var in_deck: bool = true
 @export var placement: int
+
+func update_card():
+	if lit:
+		$card_front.texture = load("res://images/cards/lit/%s.png" % str_name)
+	else:
+		$card_front.texture = load("res://images/cards/unlit/%s.png" % str_name)
 
 func set_pos():
 	if placement == 1:
@@ -42,8 +51,8 @@ func _ready() -> void:
 		$card_front.visible = false
 		$card_back.visible = true
 		scale = Vector2(0.83, 0.83)
-	else:
-		$card_front.texture = card_front_image
+	#else:
+		#$card_front.texture = card_front_image
 
 func _process(delta: float) -> void:
 	if draging and not placed and not in_deck:
@@ -94,6 +103,7 @@ func place():
 	rotation += deg_to_rad(4)
 	position.x += 40
 	position.y += 40
+	Utils.play_card.emit(id)
 	$AnimationPlayer.play("flip")
 	$shake_time.start()
 
@@ -116,3 +126,4 @@ func _on_shake_time_timeout() -> void:
 
 func go():
 	in_deck = false
+	update_card()

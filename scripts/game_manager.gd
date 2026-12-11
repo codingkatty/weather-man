@@ -2,6 +2,7 @@ extends Node
 
 signal shake
 signal replace(placement)
+signal play_card(id)
 
 var no_hover = false
 
