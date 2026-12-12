@@ -62,31 +62,34 @@ func _process(delta: float) -> void:
 	elif not placed and not in_deck:
 		rotation = lerp_angle(rotation, ori_rot, delta * 10)
 		if not hover:
-			global_position = global_position.lerp(ori_pos, delta * 15.0)
+			if Utils.waiting:
+				global_position = global_position.lerp(Vector2(ori_pos.x, ori_pos.y + 50), delta * 15.0)
+			else:
+				global_position = global_position.lerp(ori_pos, delta * 15.0)
 			if is_moving and global_position.distance_to(ori_pos) < 2.0:
 				global_position = ori_pos
 				is_moving = false
 
 func _on_mouse_entered() -> void:
-	if not draging and not placed and not in_deck and not is_moving and not Utils.no_hover:
+	if not draging and not placed and not in_deck and not is_moving and not Utils.no_hover and not Utils.waiting:
 		modulate = Color8(255, 255, 255)
 		hover = true
 		position.y -= 30
 
 func _on_mouse_exited() -> void:
-	if not draging and not placed and not in_deck and not is_moving and not Utils.no_hover:
+	if not draging and not placed and not in_deck and not is_moving and not Utils.no_hover and not Utils.waiting:
 		modulate = ori_mod
 		hover = false
 		position.y += 30
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event.is_action_pressed("mouse_click") and not placed and not in_deck and not is_moving:
+	if event.is_action_pressed("mouse_click") and not placed and not in_deck and not is_moving and not Utils.waiting:
 		z_index = 100
 		Utils.no_hover = true
 		draging = true
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_released("mouse_click") and not placed and not in_deck:
+	if event.is_action_released("mouse_click") and not placed and not in_deck and not Utils.waiting:
 		z_index = ori_z
 		Utils.no_hover = false
 		draging = false
@@ -104,6 +107,9 @@ func place():
 	position.x += 40
 	position.y += 40
 	Utils.play_card.emit(id)
+	Utils.hurt.emit()
+	Utils.waiting = true
+	Utils.knob_unlocked = true
 	$AnimationPlayer.play("flip")
 	$shake_time.start()
 

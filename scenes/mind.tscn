@@ -1,10 +1,11 @@
-[gd_scene load_steps=53 format=3 uid="uid://d3j4hbpwyo6yq"]
+[gd_scene load_steps=55 format=3 uid="uid://d3j4hbpwyo6yq"]
 
 [ext_resource type="Texture2D" uid="uid://djqup2fnxwot1" path="res://images/day-1/day/fat_chud_bg.png" id="1_384hk"]
 [ext_resource type="Texture2D" uid="uid://dp4e3rjq5pkm2" path="res://images/border-1.png" id="1_sow6e"]
 [ext_resource type="Texture2D" uid="uid://yjeqc63mk302" path="res://images/day-1/day/fat_chud.png" id="2_kh24y"]
 [ext_resource type="Texture2D" uid="uid://cvshsbn8riqdm" path="res://images/border-2.png" id="2_r4m1v"]
 [ext_resource type="Texture2D" uid="uid://5pm6y188p020" path="res://images/border-3.png" id="3_hsa1g"]
+[ext_resource type="Script" uid="uid://c2bhy1qgftxkn" path="res://scripts/character.gd" id="3_ipw2o"]
 [ext_resource type="Texture2D" uid="uid://ca4ijb6juxsni" path="res://images/day-1/day/fat_chud_text.png" id="3_qpqbx"]
 [ext_resource type="Script" uid="uid://3bgc0pahwwcc" path="res://scripts/place.gd" id="7_y70u0"]
 [ext_resource type="Script" uid="uid://mlsgefjybj76" path="res://scripts/camera.gd" id="8_ufafg"]
@@ -12,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://duxctbdfp77sw" path="res://images/test.png" id="11_ccpga"]
 [ext_resource type="Texture2D" uid="uid://bot534fpbmkwn" path="res://images/sanity-2.png" id="12_qo8o5"]
 [ext_resource type="Texture2D" uid="uid://dpcb6ahixvifx" path="res://images/rainy_knob-1.png" id="13_ccpga"]
+[ext_resource type="Script" uid="uid://cnkay3eq5ppxs" path="res://scripts/knob.gd" id="13_f4xwl"]
 [ext_resource type="Texture2D" uid="uid://c354lndugodxf" path="res://images/rainy_knob-2.png" id="14_xmp8t"]
 [ext_resource type="Texture2D" uid="uid://ddxyy6vt24u7n" path="res://images/rainy_knob-3.png" id="15_384hk"]
 [ext_resource type="Texture2D" uid="uid://dmkuvyk0a25b7" path="res://images/sunny_knob-1.png" id="16_kh24y"]
@@ -20,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://b5ypk0ruxy7of" path="res://images/deck.png" id="19_384hk"]
 [ext_resource type="Script" uid="uid://bpuinxfiotgmy" path="res://scripts/card_resource.gd" id="20_384hk"]
 [ext_resource type="Texture2D" uid="uid://dv1crh6nn7hc3" path="res://images/discard.png" id="20_kh24y"]
-[ext_resource type="AudioStream" uid="uid://d0jeierc8cykq" path="res://sound/boss_theme.mp3" id="21_kh24y"]
+[ext_resource type="AudioStream" uid="uid://7geciovmmqkl" path="res://sound/happi_music.mp3" id="20_qpqbx"]
 [ext_resource type="Script" uid="uid://dofcu3qi1nd41" path="res://scripts/card_manager.gd" id="21_qpqbx"]
 
 [sub_resource type="Animation" id="Animation_qpqbx"]
@@ -48,6 +50,18 @@ tracks/1/keys = {
 "points": PackedFloat32Array(278.938, -0.25, 0, 0.25, 0, 278.938, -0.02, 0, 0, 0, 278.938, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0, 0.12, 0.26)
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.19),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(1, 0.35842672, 0.44185707, 1), Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_ipw2o"]
 length = 0.001
@@ -72,6 +86,18 @@ tracks/1/keys = {
 "handle_modes": PackedInt32Array(0),
 "points": PackedFloat32Array(278.938, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f4xwl"]
@@ -199,7 +225,7 @@ metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 script = ExtResource("20_384hk")
 card_string = "meow"
 type = 4
-energy_gain = 2
+energy_gain = 1
 sanity_add = true
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
@@ -207,7 +233,7 @@ metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 script = ExtResource("20_384hk")
 card_string = "question"
 type = 1
-energy_gain = 2
+energy_gain = 1
 sanity_add = true
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
@@ -228,7 +254,6 @@ metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 script = ExtResource("20_384hk")
 card_string = "stab"
 type = 3
-energy_gain = 2
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_5s77h"]
@@ -265,20 +290,46 @@ position = Vector2(391.18182, 278.93753)
 scale = Vector2(0.22448865, 0.22448865)
 texture = ExtResource("1_384hk")
 
+[node name="text" type="Node2D" parent="."]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="text_box" type="Sprite2D" parent="text"]
+position = Vector2(391.182, 278.938)
+scale = Vector2(0.224, 0.224)
+texture = ExtResource("3_qpqbx")
+
+[node name="hint" type="RichTextLabel" parent="text"]
+unique_name_in_owner = true
+offset_left = 533.00006
+offset_top = 215.00002
+offset_right = 690.0001
+offset_bottom = 263.0
+theme_override_colors/default_color = Color(0.5251013, 0.5251013, 0.5251013, 1)
+theme_override_font_sizes/normal_font_size = 12
+text = "select a knob to continue"
+
+[node name="dialog" type="RichTextLabel" parent="text"]
+unique_name_in_owner = true
+offset_left = 511.00006
+offset_top = 173.00002
+offset_right = 668.0001
+offset_bottom = 221.00003
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 20
+text = "test test test"
+
 [node name="character" type="Sprite2D" parent="."]
 position = Vector2(391.182, 278.938)
 scale = Vector2(0.224, 0.224)
 texture = ExtResource("2_kh24y")
+script = ExtResource("3_ipw2o")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="character"]
 libraries = {
 &"": SubResource("AnimationLibrary_f4xwl")
 }
-
-[node name="text_box" type="Sprite2D" parent="."]
-position = Vector2(391.182, 278.938)
-scale = Vector2(0.224, 0.224)
-texture = ExtResource("3_qpqbx")
 
 [node name="border" type="AnimatedSprite2D" parent="."]
 position = Vector2(391.18182, 278.93753)
@@ -330,8 +381,9 @@ axis_stretch_horizontal = 1
 
 [node name="rainy-knob" type="Area2D" parent="stats_controller"]
 scale = Vector2(0.99999994, 0.99999994)
+script = ExtResource("13_f4xwl")
 
-[node name="knob" type="Sprite2D" parent="stats_controller/rainy-knob"]
+[node name="knob" type="Sprite2D" parent="stats_controller/rainy-knob" groups=["rain"]]
 modulate = Color(0.724526, 0.90027595, 0.9879461, 1)
 position = Vector2(293.78345, 534.71436)
 rotation = -0.5889364
@@ -345,11 +397,12 @@ shape = SubResource("CircleShape2D_xmp8t")
 
 [node name="sunny-knob" type="Area2D" parent="stats_controller"]
 scale = Vector2(0.99999994, 0.99999994)
+script = ExtResource("13_f4xwl")
 
-[node name="knob" type="Sprite2D" parent="stats_controller/sunny-knob"]
+[node name="knob" type="Sprite2D" parent="stats_controller/sunny-knob" groups=["sun"]]
 modulate = Color(0.9878271, 0.8376668, 0.7696533, 1)
 position = Vector2(-336.38477, 530.78796)
-rotation = -0.58323467
+rotation = 0.95351666
 scale = Vector2(0.91669154, 0.91669154)
 texture = ExtResource("17_qpqbx")
 
@@ -361,7 +414,6 @@ shape = SubResource("CircleShape2D_xmp8t")
 [node name="sanity-bar" type="Area2D" parent="stats_controller"]
 
 [node name="bar" type="Sprite2D" parent="stats_controller/sanity-bar"]
-modulate = Color(0.8854937, 0.9105273, 0.99156374, 1)
 scale = Vector2(0.99999976, 0.99999976)
 texture = ExtResource("12_qo8o5")
 
@@ -401,7 +453,7 @@ scale = Vector2(0.19098276, 0.19098276)
 texture = ExtResource("19_384hk")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("21_kh24y")
+stream = ExtResource("20_qpqbx")
 volume_db = -5.757
 pitch_scale = 0.74
 autoplay = true
@@ -416,3 +468,9 @@ cards = Array[ExtResource("20_384hk")]([SubResource("Resource_kh24y"), SubResour
 [connection signal="area_exited" from="place" to="place" method="_on_area_exited"]
 [connection signal="area_entered" from="discard" to="discard" method="_on_area_entered"]
 [connection signal="area_exited" from="discard" to="discard" method="_on_area_exited"]
+[connection signal="input_event" from="stats_controller/rainy-knob" to="stats_controller/rainy-knob" method="_on_rainy_input_event"]
+[connection signal="mouse_entered" from="stats_controller/rainy-knob" to="stats_controller/rainy-knob" method="_on_rainy_mouse_entered"]
+[connection signal="mouse_exited" from="stats_controller/rainy-knob" to="stats_controller/rainy-knob" method="_on_rainy_mouse_exited"]
+[connection signal="input_event" from="stats_controller/sunny-knob" to="stats_controller/sunny-knob" method="_on_sunny_input_event"]
+[connection signal="mouse_entered" from="stats_controller/sunny-knob" to="stats_controller/sunny-knob" method="_on_sunny_mouse_entered"]
+[connection signal="mouse_exited" from="stats_controller/sunny-knob" to="stats_controller/sunny-knob" method="_on_sunny_mouse_exited"]

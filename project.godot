@@ -26,6 +26,8 @@ window/stretch/mode="canvas_items"
 
 card=""
 card_manager=""
+rain=""
+sun=""
 
 [input]
 

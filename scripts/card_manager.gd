@@ -13,6 +13,7 @@ var current_card_id = []
 func _ready() -> void:
 	Utils.replace.connect(place_card)
 	Utils.play_card.connect(card_action)
+	Utils.knob_turned.connect(dialog)
 	for i in range(4):
 		var card = scene.instantiate()
 		var id = rng.randi_range(0, 21)
@@ -46,3 +47,20 @@ func place_card(placement):
 
 func card_action(id):
 	current_card_id.erase(id)
+
+	#oh waht the heck
+	var fin = ""
+	match cards[id].energy_gain:
+		CardData.EnergyGain.ADD:
+			fin = "+1"
+			Utils.add = true
+		CardData.EnergyGain.SUBTRACT:
+			fin = "-1"
+			Utils.add = false
+
+	%dialog.text = "%s Energy" % fin
+	%hint.visible = true
+
+func dialog():
+	%dialog.text = "test"
+	%hint.visible = false
