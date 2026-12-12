@@ -8,3 +8,4 @@ enum EnergyGain { ADD, SUBTRACT, NONE }
 @export var type: CardType = CardType.NEUTRAL
 @export var energy_gain: EnergyGain = EnergyGain.ADD
 @export var sanity_add: bool = false
+@export var day1: String = ""

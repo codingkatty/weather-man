@@ -5,6 +5,8 @@ var current_cards = 0
 var sub_card
 var rng = RandomNumberGenerator.new()
 
+var crnt_id
+
 @export var cards: Array[CardData] = []
 
 var current_card_id = []
@@ -58,9 +60,12 @@ func card_action(id):
 			fin = "-1"
 			Utils.add = false
 
+	crnt_id = id
+
 	%dialog.text = "%s Energy" % fin
 	%hint.visible = true
 
 func dialog():
-	%dialog.text = "test"
+	if Utils.lvl == "day1":
+		%dialog.text = cards[crnt_id].day1
 	%hint.visible = false

@@ -139,6 +139,7 @@ size = Vector2(1231.6965, 367.52234)
 script = ExtResource("20_384hk")
 card_string = "anger"
 type = 3
+day1 = "oh, really? >:("
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_384hk"]
@@ -146,6 +147,7 @@ script = ExtResource("20_384hk")
 card_string = "apologize"
 energy_gain = 1
 sanity_add = true
+day1 = "oh haha, IM sOrRy!?!"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_qpqbx"]
@@ -153,12 +155,14 @@ script = ExtResource("20_384hk")
 card_string = "cry"
 type = 2
 sanity_add = true
+day1 = "ww-why are you crying?"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_ipw2o"]
 script = ExtResource("20_384hk")
 card_string = "disgust"
 type = 3
+day1 = "..."
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_f4xwl"]
@@ -166,6 +170,7 @@ script = ExtResource("20_384hk")
 card_string = "fear"
 type = 2
 energy_gain = 1
+day1 = "HAH, fear me!"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_h5du2"]
@@ -173,18 +178,21 @@ script = ExtResource("20_384hk")
 card_string = "give_up"
 type = 2
 energy_gain = 1
+day1 = "uUuuhHH..?"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_wg6k2"]
 script = ExtResource("20_384hk")
 card_string = "hate"
 type = 3
+day1 = "good. i hate you."
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_t5ds2"]
 script = ExtResource("20_384hk")
 card_string = "hold_breath"
 sanity_add = true
+day1 = "why are you turning purple?"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_prse4"]
@@ -193,11 +201,13 @@ card_string = "hug"
 type = 4
 energy_gain = 1
 sanity_add = true
+day1 = "GET OFF ME"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_pc6ow"]
 script = ExtResource("20_384hk")
 card_string = "ignore"
+day1 = "..."
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_csjrf"]
@@ -205,6 +215,7 @@ script = ExtResource("20_384hk")
 card_string = "joke"
 type = 4
 sanity_add = true
+day1 = "not. funny."
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_0ag2d"]
@@ -212,6 +223,7 @@ script = ExtResource("20_384hk")
 card_string = "laugh"
 type = 4
 sanity_add = true
+day1 = "...?"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_3wifu"]
@@ -219,6 +231,7 @@ script = ExtResource("20_384hk")
 card_string = "magic"
 type = 2
 energy_gain = 1
+day1 = "[the bright sun makes you reconsider.]"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_flww3"]
@@ -227,6 +240,7 @@ card_string = "meow"
 type = 4
 energy_gain = 1
 sanity_add = true
+day1 = "...?"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_snv8d"]
@@ -235,12 +249,14 @@ card_string = "question"
 type = 1
 energy_gain = 1
 sanity_add = true
+day1 = "because u look weak..! har har"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_dtlx6"]
 script = ExtResource("20_384hk")
 card_string = "shoot"
 type = 3
+day1 = "[you decide not to do that]"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_wadrc"]
@@ -248,12 +264,14 @@ script = ExtResource("20_384hk")
 card_string = "smile"
 type = 4
 sanity_add = true
+day1 = "why are you looking at me like that?"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_8xc4m"]
 script = ExtResource("20_384hk")
 card_string = "stab"
 type = 3
+day1 = "[you look around, there is no knife]"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_5s77h"]
@@ -261,12 +279,14 @@ script = ExtResource("20_384hk")
 card_string = "stare"
 type = 3
 sanity_add = true
+day1 = "uhh is there something on my face?"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_xfylp"]
 script = ExtResource("20_384hk")
 card_string = "steal"
 energy_gain = 1
+day1 = "oh NO you are not taking my cap."
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_naft0"]
@@ -274,12 +294,14 @@ script = ExtResource("20_384hk")
 card_string = "try"
 energy_gain = 1
 sanity_add = true
+day1 = "[you tell him to go away]"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [sub_resource type="Resource" id="Resource_ww2r7"]
 script = ExtResource("20_384hk")
 card_string = "yell"
 type = 3
+day1 = "NO I WONT"
 metadata/_custom_type_script = "uid://bpuinxfiotgmy"
 
 [node name="mind" type="Node2D"]
@@ -314,10 +336,10 @@ text = "select a knob to continue"
 unique_name_in_owner = true
 offset_left = 511.00006
 offset_top = 173.00002
-offset_right = 668.0001
-offset_bottom = 221.00003
+offset_right = 683.0
+offset_bottom = 254.00002
 theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/normal_font_size = 18
 text = "test test test"
 
 [node name="character" type="Sprite2D" parent="."]
